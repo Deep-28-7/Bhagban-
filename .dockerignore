@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+venv
+__pycache__
+*.pyc
+*.session
+*.session-journal
+downloads
+*.md
+.DS_Store
