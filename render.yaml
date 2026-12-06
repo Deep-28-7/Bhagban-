@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: restriction-bot
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    healthCheckGracePeriodSeconds: 60
+    autoDeploy: true
+    numInstances: 1
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: SESSION_STRING
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        value: restriction_bot
+      - key: ADMIN_IDS
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: LOG_CHANNEL
+        value: "0"
+      - key: DEFAULT_UPI
+        sync: false
+      - key: PORT
+        value: "8080"
+      - key: MAX_CONCURRENT
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    buildFilter:
+      paths:
+        - "**/*.py"
+        - requirements.txt
+        - Dockerfile
+        - render.yaml
+      ignoredPaths:
+        - "**/*.md"
